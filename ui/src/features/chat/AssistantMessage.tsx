@@ -18,20 +18,18 @@ const AssistantMessage = ({ assistantMessage }: { assistantMessage: AssistantMes
         </div>
       )
     }
-    const content = validatedResult.data
-    if(content.data?.length === 0){
-      return (
-        <div className={`my-8 text-[#121212]`}>
-          <div className={`w-full p-2 rounded-xl`}>
-            No results found.
-          </div>
-        </div>
-      )      
-    }
-    if (content.type === "similar_products") {
-      // console.log("RESULT TYPE: SIMILAR PRODUCTS")
-      const { data } = content;
-      const t = data.map(entry => {
+
+    const { data } = validatedResult
+    const { type, text, data: d } = data 
+    
+    let message
+
+    if(type === "malicious" || type ===  "out_of_scope"|| type === "related"){
+      message = text ?? "I couldn't make sense of this one, please try again."
+    }else if(d?.length === 0){
+      message = "No results found."
+    }else if(type === "similar_products"){
+      const t = d.map(entry => {
         const refModels = Object.keys(entry)
         const s1 = refModels.map(mod => {
           return entry[mod]
@@ -41,36 +39,18 @@ const AssistantMessage = ({ assistantMessage }: { assistantMessage: AssistantMes
       })
       const t1 = t[0]
 
-      return (
-        <div className={`my-8 text-black`}>
-          <div className={`w-full p-2 rounded-xl`}>
-            <SpecificationTable specs={t1} />
-          </div>
-        </div>
-      )
-
+      message = <SpecificationTable specs={t1} />
+    }else{
+      message = <SpecificationTable specs={d ?? []} />
     }
 
-    return (
-      <div className={`my-8 text-black`}>
-        <div className={`w-full p-2 rounded-xl`}>
-          <SpecificationTable specs={content.data ?? []} />
-        </div>
+  return (
+    <div className={`my-8 text-[#121212] bg-neutral-200 rounded-xl border-l-4 border-red-600/70 pl-6 `}>
+      <div className={`w-full  p-2 rounded-xl`}>
+        {message}
       </div>
-    )
-
-  // } catch (error) {
-  //   // console.log("CONTENT COULD NOT BE PARSED WITH JSON.parse")
-  //   console.log("RESULT:")
-  //   console.log(result)
-  //   return (
-  //     <div className={` my-8 text-black`}>
-  //       <div className={`w-full p-2 rounded-xl`}>
-  //         {result.text}
-  //       </div>
-  //     </div>
-  //   )
-  // }
+    </div>    
+  )
 }
 
 export default AssistantMessage

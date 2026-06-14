@@ -12,10 +12,10 @@ const StoredConversations = () => {
   // }
 
   return(
-    <div className="flex flex-col gap-0.5">
+    <div className="flex flex-col gap-0.5 ">
       {
         storedConversations.map(conv => (
-          <div className={`w-full rounded-xl ${conv.conversationId.storage === activeConversation.conversationId.storage ? "bg-gray-700":""}`}>
+          <div className={`rounded-xl font-normal overflow-clip  ${conv.conversationId.storage === activeConversation.conversationId.storage ? "bg-gray-700":""} `}>
             <SecondaryActionButton 
               action={conv.title}
               clickHandler={()=>setActiveConversation(conv.conversationId.storage)}

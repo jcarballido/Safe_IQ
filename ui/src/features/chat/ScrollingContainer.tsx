@@ -10,10 +10,10 @@ const ScrollingContainer = () => {
 
   return (
     <div className={`flex flex-col h-full max-h-full w-full gap-2 p-2 bg-transparent overflow-scroll             [&::-webkit-scrollbar]:w-1
-            [&::-webkit-scrollbar-track]:bg-transparent
-            [&::-webkit-scrollbar-thumb]:rounded-full
-            hover:[&::-webkit-scrollbar-thumb]:bg-black/40
-`}>
+      [&::-webkit-scrollbar-track]:bg-transparent
+      [&::-webkit-scrollbar-thumb]:rounded-full
+      hover:[&::-webkit-scrollbar-thumb]:bg-black/40
+    `}>
       <div className='grow flex flex-col justify-start'>
         {
           !activeConversation || activeConversation.messages?.length === 0 
@@ -23,7 +23,7 @@ const ScrollingContainer = () => {
             </div>
           : activeConversation.messages.map(msg => {
             return (
-              <div className=" "
+              <div className="first:mt-10 "
               >
                 {msg.role === "user" ? <UserMessage userMessage={msg} /> : <AssistantMessage assistantMessage={msg}/>}
               </div>

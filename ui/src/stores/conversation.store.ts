@@ -184,7 +184,7 @@ const randomInt = (): number => {
 }
 
 export const useConversationStore = create<State & Action>()(
-  (set) => ({
+  (set,get) => ({
 
     activeConversation: {
       conversationId: {
@@ -302,7 +302,11 @@ export const useConversationStore = create<State & Action>()(
     },
     
     addToStoredConversation: ( convertedConversation: DefinedConversationMetadataType[number] )=>{
-      if(!convertedConversation.conversationId.storage){
+      const storedMessageMetadata = get().storedConversationMetadata
+      const storedMessageIds = storedMessageMetadata.map(messageMetadata => {
+        return messageMetadata.conversationId.storage
+      } )
+      if(!storedMessageIds.includes(convertedConversation.conversationId.storage)){
         set((state) => {
           return{
             storedConversationMetadata: [...state.storedConversationMetadata, convertedConversation]

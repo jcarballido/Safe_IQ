@@ -11,11 +11,11 @@ const AppGate = () => {
   const [ showSplash, setShowSplash ] = useState<boolean>(true) 
   const [ isLeaving, setIsLeaving ] = useState(false)
 
-  console.log("Auth Status: ", authStatus.status)
-  console.log("SESSION:", authStatus.session )
-  console.log("PERFORMANCE RUNNING")
+  // console.log("Auth Status: ", authStatus.status)
+  // console.log("SESSION:", authStatus.session )
+  // console.log("PERFORMANCE RUNNING")
   const start = useRef(performance.now())
-  console.log(start)
+  // console.log(start)
   // const { getStoredConversationMetadata } = useConversationStore()
   // const [ pinged, setPinged ] = useState<boolean>(false)
 

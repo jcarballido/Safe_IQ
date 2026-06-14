@@ -6,8 +6,8 @@ import InputForm from './InputForm';
 const MainContainer = () => {
 
   return (
-    <main className={`flex-1  h-full w-full min-w-0 flex justify-center ${colorMap.bgSecondary2}`}>
-      <div className="h-full w-[70%] overflow-hidden flex flex-col items-center gap-6">
+    <main className={`h-full w-full flex justify-center ${colorMap.bgSecondary2} bg-stone-50 grow`}>
+      <div className="h-full w-[55%] overflow-hidden flex flex-col items-center gap-6">
         <ScrollingContainer/>
         <div className='flex flex-col justify-center items-center w-full'>
           <InputForm />    
