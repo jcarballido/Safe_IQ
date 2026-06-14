@@ -21,24 +21,28 @@ const Aside = () => {
   }
   
   return(
-    <aside className={`h-full ${colorMap.bgMain2} flex flex-col gap-4 text-white p-2`}>
+    <aside className={`h-full ${colorMap.bgMain2}  flex flex-col gap-4 text-white p-2 w-content max-w-[10%] overflow-hidden`}>
       <TitleCard />
-      <div className="flex flex-col justify-start shrink-0">
-        <SecondaryActionButton
-          action={'New Request'}
-          clickHandler={newChat} 
-          disabled={disabled || activeConversation.conversationId.storage === null}
-          icon={<img src={PencilSVG}/>}
-        />
-        <SecondaryActionButton
-          action={'Search Requests'}
-          clickHandler={()=>{console.log("SEARCH CLICKED")}}
-          disabled={disabled}
-          icon={<img src={SearchSVG}/>}
-        />
+      <div className="flex flex-col gap-2 justify-start font-medium ">
+        <div className="border-2 border-red-600 rounded-xl">
+          <SecondaryActionButton
+            action={'New Request'}
+            clickHandler={newChat} 
+            disabled={disabled || activeConversation.conversationId.storage === null}
+            icon={<img src={PencilSVG}/>}
+          />
+        </div>
+        {/* <div className="border-2 border-red-600 rounded-xl"> */}
+          <SecondaryActionButton
+            action={'Search Requests'}
+            clickHandler={()=>{console.log("SEARCH CLICKED")}}
+            disabled={disabled}
+            icon={<img src={SearchSVG}/>}
+          />
+        {/* </div> */}
       </div>
-      <div className="overflow-hidden grow flex flex-col gap-2 shrink-0">
-        <h1 className="whitespace-nowrap text-gray-300">
+      <div className="grow flex flex-col gap-2">
+        <h1 className="whitespace-nowrap text-gray-300 font-semibold">
           Recent Requests
         </h1>
         <StoredConversations />
