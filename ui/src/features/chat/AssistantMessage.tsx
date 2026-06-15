@@ -45,8 +45,8 @@ const AssistantMessage = ({ assistantMessage }: { assistantMessage: AssistantMes
     }
 
   return (
-    <div className={`my-8 text-[#121212] bg-neutral-200 rounded-xl border-l-4 border-red-600/70 pl-6 `}>
-      <div className={`w-full  p-2 rounded-xl`}>
+    <div className={`my-8 text-[#121212] bg-[#E9EAEC] dark:bg-[#232530] rounded-xl border-l-4 border-red-600/70 pl-6 `}>
+      <div className={`w-full  p-2 rounded-xl dark:text-[#F2F2F4]`}>
         {message}
       </div>
     </div>    

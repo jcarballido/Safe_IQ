@@ -17,7 +17,7 @@ const ScrollingContainer = () => {
       <div className='grow flex flex-col justify-start'>
         {
           !activeConversation || activeConversation.messages?.length === 0 
-          ? <div className="grow  overflow-y-auto overflow-x-hidden flex justify-center items-center" 
+          ? <div className="grow  overflow-y-auto overflow-x-hidden flex justify-center items-center dark:text-[#F2F2F4]" 
             >
               Send a message below...
             </div>

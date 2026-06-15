@@ -31,20 +31,24 @@ const SpecificationTable = ({ specs }: SpecificationTableProps ) => {
 		>
 			<table className=" p-2 w-full border-separate border-spacing-0 rounded-xl whitespace-nowrap">
 				<thead className="">
-					<tr className="text-black ">
+					<tr className="text-black dark:text-[#F2F2F4] ">
 						{
 							convertedHeaders.map(header => {
 								return (
 									<th className={`
 									p-2 																
 									border-t-black
+									dark:border-t-white
 									border-t
+									
 									first:border-l
 									first:border-l-black 
+									dark:first:border-l-white
 									first:rounded-tl-lg
 									last:rounded-tr-lg
 									last:border-r
 									last:border-r-black
+									dark:last:border-r-white
 									${header === "Model"
 											? 'text-left'
 											: header === "Waterproof"
@@ -61,7 +65,7 @@ const SpecificationTable = ({ specs }: SpecificationTableProps ) => {
 					{
 						specs.map((spec, index) => {
 							return (
-								<tr className="p-2 hover:bg-red-100">
+								<tr className="p-2 hover:bg-red-100 dark:hover:bg-[#FF4B50]/20">
 									{
 										Object.entries(spec).map(([key, value]) => {
 											return (
@@ -70,17 +74,20 @@ const SpecificationTable = ({ specs }: SpecificationTableProps ) => {
 													odd:
 													border-b 
 													border-gray-200
+													
 													first:border-l 
 													first:border-l-black
+													dark:first:border-l-white
 													last:border-r 
 													last:border-r-black
+													dark:last:border-r-white
 													${key === "model" ? "font-medium" : ""}
 													${typeof value === "number"
 														? "text-right"
 														: typeof value === "boolean"
 															? "text-center"
 															: "text-left"}
-													${index === Object.values(specs).length - 1 ? 'first:rounded-bl-lg last:rounded-br-lg border-b-black' : ''}
+													${index === Object.values(specs).length - 1 ? 'first:rounded-bl-lg last:rounded-br-lg border-b-black dark:border-b-white' : ''}
 													${index % 2 === 0 ? "" : ""}
 												`}>
 													{typeof value === 'boolean'

@@ -8,12 +8,15 @@ import SearchSVG from "../../assets/search.svg"
 // import { useMessageStore } from "../../stores/message.store"
 import useInteraction from "../../hooks/useInteraction.hooks"
 import { useConversationStore } from "../../stores/conversation.store"
+import type { MouseEventHandler } from "react"
+import { useThemeStore } from "../../stores/theme.store"
 
 const Aside = () => {
 
   // const setActiveConversation  = useMessageStore(s => s.setActiveConversation)
   const { setActiveConversation, activeConversation } = useConversationStore()
   const { disabled } = useInteraction()
+  const {toggleTheme} = useThemeStore()
 
   const newChat = () => {
     console.log("NEW CHAT STARTED")
@@ -21,7 +24,7 @@ const Aside = () => {
   }
   
   return(
-    <aside className={`h-full ${colorMap.bgMain2}  flex flex-col gap-4 text-white p-2 w-content max-w-[10%] overflow-hidden`}>
+    <aside className={`h-full bg-[#1F2128] dark:bg-[#0F1015]  flex flex-col gap-4 text-white p-2 w-content max-w-[10%] overflow-hidden`}>
       <TitleCard />
       <div className="flex flex-col gap-2 justify-start font-medium ">
         <div className="border-2 border-red-600 rounded-xl">
