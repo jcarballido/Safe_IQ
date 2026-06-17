@@ -3,6 +3,7 @@ import LogoutSVG from '../../assets/logout.svg'
 import { supabase } from '../../supabase/client';
 import { useAuthStore } from '../../stores/auth.store';
 import { useThemeStore } from '../../stores/theme.store';
+import ThemeToggle from '../sidebar/ThemeToggle';
 
 interface BottomFixedUserComponentProps {
   style?: React.CSSProperties;
@@ -38,15 +39,16 @@ const BottomFixedUserComponent = ({ style }: BottomFixedUserComponentProps) => {
   }
 
   return (
-    <div className="flex justify-start items-center gap-2 relative" style={style}>
-      <div className={`w-full p-2 bg-[#2D3040] rounded-xl absolute flex flex-col gap-2 -translate-y-full origin-bottom transition duration-150 ease-in ${showSlide ? "scale-y-100":"scale-y-0"} `} >
-        <button className='flex w-full' onClick={handleSignOut}>
+    <div className="flex justify-start items-center gap-1 relative" style={style}>
+      <div className={`w-full p-2 bg-[#2D3040] rounded-xl absolute flex flex-col gap-2 -translate-y-[80%] origin-bottom transition duration-150 ease-in ${showSlide ? "scale-y-100":"scale-y-0"}  `} >
+        <button className='flex w-full bg-[#0F1015]/20 px-2 py-1 rounded-xl hover:bg-[#0F1015]/40' onClick={handleSignOut}>
           <img src={LogoutSVG} className={`transition delay-150 ease-in ${showSlide ? "text-white":"text-transparent"}`}/>
-          <div className={`transition delay-150 ease-in ${showSlide ? "text-white":"text-transparent"} font-semibold`}>Sign Out</div>
+          <div className={` transition delay-150 ease-in ${showSlide ? "text-white":"text-transparent"} font-semibold`}>Sign Out</div>
         </button>
-        <button className={`flex justify-start font-semibold transition delay-150 ease-in ${showSlide ? "text-white":"text-transparent"}`} onClick={switchTheme}>
-          Switch Theme
-        </button>
+        Appearance:
+        {/* <button className={`flex justify-start font-semibold transition delay-150 ease-in ${showSlide ? "text-white":"text-transparent"}`} onClick={switchTheme}> */}
+          <ThemeToggle />
+        {/* </button> */}
       </div>
       {authStatus.user ? <div className='aspect-square h-8 rounded-full bg-blue-500 flex justify-center items-center font-extrabold text-xl  '>
         {firstLetter}
