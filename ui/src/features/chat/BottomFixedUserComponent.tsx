@@ -7,10 +7,11 @@ import ThemeToggle from '../sidebar/ThemeToggle';
 
 interface BottomFixedUserComponentProps {
   style?: React.CSSProperties;
+  showSlide: boolean,
+  setShowSlide: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-const BottomFixedUserComponent = ({ style }: BottomFixedUserComponentProps) => {
-  const [ showSlide, setShowSlide ] = useState(false)
+const BottomFixedUserComponent = ({ style, showSlide, setShowSlide }: BottomFixedUserComponentProps) => {
   const { authStatus } = useAuthStore()
   const { toggleTheme } = useThemeStore()
 
@@ -33,14 +34,9 @@ const BottomFixedUserComponent = ({ style }: BottomFixedUserComponentProps) => {
   const id = authStatus.user?.email!.replace(/(@gmail.com)/,"")
   const firstLetter = id?.charAt(0).toUpperCase()
 
-  const switchTheme: MouseEventHandler = (e) => {
-    e.preventDefault()
-    toggleTheme()
-  }
-
   return (
-    <div className="flex justify-start items-center gap-1 relative" style={style}>
-      <div className={`w-full p-2 bg-[#2D3040] rounded-xl absolute flex flex-col gap-2 -translate-y-[80%] origin-bottom transition duration-150 ease-in ${showSlide ? "scale-y-100":"scale-y-0"}  `} >
+    <div className="justify-start items-center gap-1 relative" style={style}>
+      <div className={`w-full p-2 bg-[#2D3040] rounded-xl absolute flex flex-col gap-2 -translate-y-full origin-bottom transition duration-150 ease-in ${showSlide ? "scale-y-100":"scale-y-0"} `} >
         <button className='flex w-full bg-[#0F1015]/20 px-2 py-1 rounded-xl hover:bg-[#0F1015]/40' onClick={handleSignOut}>
           <img src={LogoutSVG} className={`transition delay-150 ease-in ${showSlide ? "text-white":"text-transparent"}`}/>
           <div className={` transition delay-150 ease-in ${showSlide ? "text-white":"text-transparent"} font-semibold`}>Sign Out</div>
@@ -50,11 +46,13 @@ const BottomFixedUserComponent = ({ style }: BottomFixedUserComponentProps) => {
           <ThemeToggle />
         {/* </button> */}
       </div>
-      {authStatus.user ? <div className='aspect-square h-8 rounded-full bg-blue-500 flex justify-center items-center font-extrabold text-xl  '>
-        {firstLetter}
-      </div> : null}  
-      <div className={`whitespace-nowrap flex items-center justify-start p-2`} onClick={()=>setShowSlide(!showSlide)}>
-        {id}
+      <div className='flex gap-2 rounded-xl items-center w-full transition duration-150 ease-in hover:bg-[#3D3D3D]/90 dark:hover:bg-[#3D3D3D]/90 p-2 overflow-hidden h-full '> 
+        {authStatus.user ? <div className='aspect-square h-8 rounded-full bg-blue-500 flex justify-center items-center font-extrabold text-xl '>
+          {firstLetter}
+        </div> : null}  
+        <div className={`whitespace-nowrap flex items-center justify-start p-2`} onClick={()=>setShowSlide(!showSlide)}>
+          {id}
+        </div>
       </div>
     </div>
   );

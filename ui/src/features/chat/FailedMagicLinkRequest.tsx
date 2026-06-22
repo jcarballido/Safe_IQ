@@ -8,7 +8,7 @@ type FailedMagicLinkRequests = {
 
 const FailedMagicLinkRequests = ({email, resetModal}: FailedMagicLinkRequests) => {
     return (
-        <div className="absolute border-4 flex w-full h-full justify-center items-center backdrop-blur-xs backdrop-grayscale-50 z-10">
+        <div className="absolute border-4 flex w-full h-full justify-center items-center backdrop-blur-xs backdrop-grayscale-50 z-50">
         <div className="border bg-white border-black/30 aspect-square shadow-2xl rounded-xl p-8 flex flex-col justify-center items-center gap-y-6">
             <div className="flex flex-col items-center justify-center gap-10">
             <img src={FailedSendSVG} className="h-12 rounded-full bg-red-500/50 p-1"/>

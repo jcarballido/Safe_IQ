@@ -22,15 +22,15 @@ const ThemeToggle = () => {
   }
 
   return(
-    <div className="w-full flex justify-center gap-6 px-2 rounded-xl transition duration-150 linear bg-[#0F1015]/20 relative">
-      <div className={`w-10 aspect-square ${theme === "dark" ? "opacity-30":"opacity-100"}`} onClick={() => handleToggle("light")}>
-        <div className="w-full p-2 rounded-xl flex flex-col items-center">
-          {theme === "dark" ? <img className="" src={light_light} />:<img src={light_dark} />}
+    <div className="w-full flex justify-evenly items-center gap-6 px-2 rounded-xl transition duration-150 linear bg-[#0F1015]/20 relative">
+      <div className={`w-14 aspect-square ${theme === "dark" ? "opacity-30":"opacity-100"}`} onClick={() => handleToggle("light")}>
+        <div className={`w-full py-2 px-4 rounded-xl flex flex-col items-center ${theme === "dark" ? "hover:bg-[#0F1015]/90":""}`}>
+          {theme === "dark" ? <img className="" src={light_light} />:<img className="" src={light_dark} />}
           Light
         </div>
       </div>
-      <div className={`w-10 aspect-square  ${theme === "dark" ? "opacity-100":"opacity-30"}`} onClick={() => handleToggle("dark")}>
-        <div className="w-full p-2 rounded-xl flex flex-col items-center">
+      <div className={`w-14 aspect-square  ${theme === "dark" ? "opacity-100":"opacity-30"}`} onClick={() => handleToggle("dark")}>
+        <div className={`w-full py-2 px-4 p-2 rounded-xl flex flex-col items-center ${theme !== "dark" ? "hover:bg-[#0F1015]/90":""}`}>
           {theme === "dark" ? <img src={moon_dark} />:<img src={moon_light} />}
           Dark
         </div>

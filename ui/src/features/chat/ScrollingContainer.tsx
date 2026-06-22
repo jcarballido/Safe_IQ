@@ -9,15 +9,20 @@ const ScrollingContainer = () => {
   const { activeConversation } = useData()
 
   return (
-    <div className={`flex flex-col h-full max-h-full w-full gap-2 p-2 bg-transparent overflow-scroll             [&::-webkit-scrollbar]:w-1
-      [&::-webkit-scrollbar-track]:bg-transparent
-      [&::-webkit-scrollbar-thumb]:rounded-full
-      hover:[&::-webkit-scrollbar-thumb]:bg-black/40
+    <div className={`flex flex-col h-full max-h-full items-center w-full gap-2 p-2 bg-transparent grow overflow-y-auto
+    [scrollbar-width:thin]
+    [scrollbar-color:theme(colors.gray.600)_transparent]
+    [&::-webkit-scrollbar]:w-2
+    [&::-webkit-scrollbar-track]:bg-transparent
+    [&::-webkit-scrollbar-thumb]:bg-gray-600/70
+    [&::-webkit-scrollbar-thumb]:rounded-full
+    dark:[&::-webkit-scrollbar-thumb]:bg-gray-200/70
+    dark:[scrollbar-color:theme(colors.gray.300)_transparent]
     `}>
-      <div className='grow flex flex-col justify-start'>
+      <div className='scrollbar-thumb-pink-500 scrollbar-track-violet-500 flex flex-col justify-start grow  w-[75%] lg:w-[60%]'>
         {
           !activeConversation || activeConversation.messages?.length === 0 
-          ? <div className="grow  overflow-y-auto overflow-x-hidden flex justify-center items-center dark:text-[#F2F2F4]" 
+          ? <div className=" grow  overflow-x-hidden flex justify-center items-center dark:text-[#F2F2F4]" 
             >
               Send a message below...
             </div>

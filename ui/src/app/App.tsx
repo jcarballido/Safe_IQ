@@ -14,12 +14,10 @@ const App = () => {
   const { authStatus} = useAuthStore()
   const { getStoredConversationMetadata } = useConversationStore()
   const [pinged, setPinged] = useState<boolean>(false)
+  const [ showSidebar, setShowSidebar ] = useState<boolean>(true)
   // console.log("SESSION: ")
   // console.log(session)
   // const getConversationsMetadata = useMessageStore(s => s.getConversationsMetadata)
-  const start = performance.now()
-  console.log("START TIME:")
-  console.log(start)
 
   useEffect(() => {
     if(authStatus.status === "authenticated" && !pinged){
@@ -29,11 +27,11 @@ const App = () => {
   },[authStatus.status])
 
   return (
-    <div className="flex h-screen w-screen absolute z-0 font-display">
+    <div className="flex h-screen w-screen z-0 font-display absolute">
       {/* <div className="absolute border-4 border-purple-700">LINK ERROR</div> */}
       <LoginModal />
-      <Aside />
-      <MainContainer />
+      <Aside state={{showSidebar,setShowSidebar}}/>
+      <MainContainer state={{showSidebar,setShowSidebar}}/>
     </div>
   );
 }

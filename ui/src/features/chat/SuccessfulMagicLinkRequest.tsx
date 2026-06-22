@@ -8,7 +8,7 @@ type SuccessfulMagicLinkRequest = {
 
 const SuccessfulMagicLinkRequest = ({email, resetModal}: SuccessfulMagicLinkRequest) => {
     return(
-      <div className="absolute border-4 flex w-full h-full justify-center items-center backdrop-blur-xs backdrop-grayscale-50 z-10">
+      <div className="absolute border-4 flex w-full h-full justify-center items-center backdrop-blur-xs backdrop-grayscale-50 z-50">
         <div className="border border-black/30 bg-white aspect-square shadow-2xl rounded-xl p-8 flex flex-col justify-center items-center gap-y-6">
             <div className="flex flex-col items-center justify-center gap-10">
             <img src={SentSVG} className="h-12 rounded-full bg-green-500/50 p-1"/>

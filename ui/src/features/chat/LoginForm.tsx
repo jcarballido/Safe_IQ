@@ -25,7 +25,7 @@ const LoginForm = ({email,updateValue, isActive, setActive, loadState, isValid, 
     }
 
 return(
-    <div className="absolute border-4 flex w-full h-full justify-center items-center  backdrop-blur-xs backdrop-grayscale-50 z-10">
+    <div className="absolute border-4 flex w-full h-full justify-center items-center  backdrop-blur-xs backdrop-grayscale-50 z-50">
       
     <div className="border border-black/30 aspect-square shadow-2xl rounded-xl p-16 flex bg-white flex-col justify-center items-center gap-y-6 z-20 relative">
       <InvalidLinkMessage />

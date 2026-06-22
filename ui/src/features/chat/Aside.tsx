@@ -8,26 +8,35 @@ import SearchSVG from "../../assets/search.svg"
 // import { useMessageStore } from "../../stores/message.store"
 import useInteraction from "../../hooks/useInteraction.hooks"
 import { useConversationStore } from "../../stores/conversation.store"
-import type { MouseEventHandler } from "react"
-import { useThemeStore } from "../../stores/theme.store"
+import { useEffect, useState } from "react"
+// import { useThemeStore } from "../../stores/theme.store"
 
-const Aside = () => {
+const Aside = ({state}:{state:{showSidebar: boolean, setShowSidebar: React.Dispatch<React.SetStateAction<boolean>>}}) => {
 
   // const setActiveConversation  = useMessageStore(s => s.setActiveConversation)
   const { setActiveConversation, activeConversation } = useConversationStore()
   const { disabled } = useInteraction()
-  const {toggleTheme} = useThemeStore()
+  // const {toggleTheme} = useThemeStore()
+  const { showSidebar, setShowSidebar } = state
+  const [ showSlide, setShowSlide ] = useState(false)
+  
 
   const newChat = () => {
     console.log("NEW CHAT STARTED")
     setActiveConversation()
   }
+
+  // useEffect(() => {
+  //   if(!showSidebar) return
+  //   document.addEventListener("mousedown",() => setShowSidebar(false))
+  //   return document.removeEventListener("mousedown",() => setShowSidebar(false))
+  // },[showSidebar])
   
   return(
-    <aside className={`h-full bg-[#1F2128] dark:bg-[#0F1015]  flex flex-col gap-4 text-white p-2 w-content max-w-[10%] overflow-hidden`}>
-      <TitleCard />
+    <aside className={`bg-[#1F2128] dark:bg-[#0F1015] transition duration-300 ease-in-out fixed h-full ${showSidebar ? "translate-x-0":"-translate-x-full"} w-full sm:relative sm:translate-x-0  flex flex-col flex-none gap-2 text-white p-2 sm:overflow-hidden sm:w-56 sm:min-w-0 min-w-67.5 overflow-hidden z-10`}>
+      <TitleCard showSidebar={showSidebar} setShowSidebar={setShowSidebar} showSlide={showSlide} setShowSlide={setShowSlide} />
       <div className="flex flex-col gap-2 justify-start font-medium ">
-        <div className="border-2 border-red-600 rounded-xl">
+        <div className="border-2 border-red-600 rounded-xl" onClick={()=>setShowSidebar(false)}>
           <SecondaryActionButton
             action={'New Request'}
             clickHandler={newChat} 
@@ -48,9 +57,9 @@ const Aside = () => {
         <h1 className="whitespace-nowrap text-gray-300 font-semibold">
           Recent Requests
         </h1>
-        <StoredConversations />
+        <StoredConversations sidebarShown={showSidebar} setSidebarShown={setShowSidebar} />
       </div>
-      <BottomFixedUserComponent />
+      <BottomFixedUserComponent showSlide={showSlide} setShowSlide={setShowSlide}/>
     </aside>
   )
 }

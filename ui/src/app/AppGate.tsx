@@ -23,15 +23,16 @@ const AppGate = () => {
 
   useEffect(() => {
     if(authStatus.status !== "loading"){
-      console.log("SESSION SET")
       const elapsed = performance.now()
       console.log("ELAPSED TIME: ", elapsed)
       if(elapsed - start.current < 3000){
+        console.log("TIME LESS THAN THRESHOLD")
         setTimeout(()=>{
           setIsLeaving(true)
           setTimeout(()=>setShowSplash(false),500)
         }, (3000-(elapsed-start.current)))
       }else{
+        console.log("TIME EXCEEDS THRESHOLD")
         setIsLeaving(true)
         setTimeout(()=>setShowSplash(false),500)
       }
@@ -40,7 +41,7 @@ const AppGate = () => {
 
   useEffect(() => {
     const persistedTheme = localStorage.getItem("theme")
-    const theme: {state:{theme:"dark"|"light"}, version: number} = JSON.parse(persistedTheme)
+    const theme: {state:{theme:"dark"|"light"}, version: number} = JSON.parse(persistedTheme!)
     // if(!storedTheme) localStorage.setItem("theme",theme)
     document.documentElement.classList.toggle(
       "dark",
