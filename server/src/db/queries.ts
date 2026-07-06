@@ -2,7 +2,6 @@ import { and, eq } from "drizzle-orm";
 import { db } from "./client.js";
 import { conversations, type InsertConversation, type SelectConversation } from "./schema/conversations.schema.js";
 import { messages, type InsertMessage } from "./schema/messages.schema.js";
-import { error } from "node:console";
 
 export async function buildQueries() {
 

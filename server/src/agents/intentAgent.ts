@@ -31,29 +31,29 @@ export const intentAgent = new StateGraph(agentState)
   .addNode("verifyTokenNode", verifyModelTokenExtractorNode)
   .addNode("modelMatchingNode", modelMatchingNode)
   .addNode("specExtractionNode", specExtractionNode)
-  .addNode("verifySpecExtractionNode",verifySpecExtractionNode)
-  .addNode("specValueExtraction",specValueExtractionNode)
+  .addNode("verifySpecExtractionNode", verifySpecExtractionNode)
+  .addNode("specValueExtraction", specValueExtractionNode)
   .addNode("verifySpecValueExtraction", verifySpecValueExtractionNode)
-  .addNode("generateTitleNode",generateTitleNode)
-  .addNode("verifyGeneratedTitleNode",verifyGeneratedTitleNode)
+  .addNode("generateTitleNode", generateTitleNode)
+  .addNode("verifyGeneratedTitleNode", verifyGeneratedTitleNode)
   // .addEdge("__start__","generateTitleNode")
   .addConditionalEdges("__start__", (agentState) => {
-    if(agentState.title) return "TITLE_EXISTS"
+    if (agentState.title) return "TITLE_EXISTS"
     return "MISSING_TITLE"
-  },{
-    "TITLE_EXISTS":"classifyInitialMessageNode",
-    "MISSING_TITLE":"generateTitleNode"
+  }, {
+    "TITLE_EXISTS": "classifyInitialMessageNode",
+    "MISSING_TITLE": "generateTitleNode"
   })
-  .addEdge("generateTitleNode","verifyGeneratedTitleNode")
-  .addConditionalEdges("verifyGeneratedTitleNode",(agentState) => {
-    if(agentState.title) return "CLASSIFY_INITIAL_MESSAGE" 
-    if(agentState.retries < 5) return "RETRY"
+  .addEdge("generateTitleNode", "verifyGeneratedTitleNode")
+  .addConditionalEdges("verifyGeneratedTitleNode", (agentState) => {
+    if (agentState.title) return "CLASSIFY_INITIAL_MESSAGE"
+    if (agentState.retries < 5) return "RETRY"
     agentState.title = "Title"
     return "CLASSIFY_INITIAL_MESSAGE"
-  },{
+  }, {
     "CLASSIFY_INITIAL_MESSAGE": "classifyInitialMessageNode",
     "RETRY": "generateTitleNode"
-  } )
+  })
   .addEdge("classifyInitialMessageNode", "verifyClassificationNode")
   .addConditionalEdges("verifyClassificationNode", (agentState) => {
     const classification = agentState.initialMessageClassification
@@ -71,31 +71,31 @@ export const intentAgent = new StateGraph(agentState)
     "ADJACENT_INTENT": "adjacentIntentNode",
     "FOCUSED": "focusedIntentNode",
   })
-  .addEdge("adjacentIntentNode","verifyAdjacentResponseNode")
-  .addConditionalEdges("verifyAdjacentResponseNode",(agentState)=>{
-    if(agentState.relatedIntentLLMResponse) return "FINAL_RESPONSE"
-    if(!agentState.relatedIntentLLMResponse && agentState.retries <= 5) return "RETRY"
+  .addEdge("adjacentIntentNode", "verifyAdjacentResponseNode")
+  .addConditionalEdges("verifyAdjacentResponseNode", (agentState) => {
+    if (agentState.relatedIntentLLMResponse) return "FINAL_RESPONSE"
+    if (!agentState.relatedIntentLLMResponse && agentState.retries <= 5) return "RETRY"
     return "TOO_MANY_RETRIES"
-  },{
+  }, {
     "FINAL_RESPONSE": "__end__",
-    "RETRY" : "adjacentIntentNode",
-    "TOO_MANY_RETRIES":"__end__"
+    "RETRY": "adjacentIntentNode",
+    "TOO_MANY_RETRIES": "__end__"
   })
-  .addEdge("focusedIntentNode","verifyFocusedIntentNode")
-  .addConditionalEdges("verifyFocusedIntentNode",(agentState)=> {
-    if(!agentState.focusedIntentClassification && agentState.retries <= 5) {
+  .addEdge("focusedIntentNode", "verifyFocusedIntentNode")
+  .addConditionalEdges("verifyFocusedIntentNode", (agentState) => {
+    if (!agentState.focusedIntentClassification && agentState.retries <= 5) {
       console.log("RETRY ATTEMPTING...")
       return "RETRY"
     }
-    if(agentState.focusedIntentClassification == "other" && agentState.retries < 5) return "RETRY"
-    if(agentState.focusedIntentClassification == "product_lookup_by_specs") return "SPEC_LOOKUP"
-    if(agentState.focusedIntent) return "FOCUSED_INTENT"
+    if (agentState.focusedIntentClassification == "other" && agentState.retries < 5) return "RETRY"
+    if (agentState.focusedIntentClassification == "product_lookup_by_specs") return "SPEC_LOOKUP"
+    if (agentState.focusedIntent) return "FOCUSED_INTENT"
     return "TOO_MANY_RETRIES"
-  },{
+  }, {
     "FOCUSED_INTENT": "modelTokenExtractorNode",
-    "SPEC_LOOKUP":"specExtractionNode",
-    "RETRY" : "focusedIntentNode",
-    "TOO_MANY_RETRIES":"__end__"
+    "SPEC_LOOKUP": "specExtractionNode",
+    "RETRY": "focusedIntentNode",
+    "TOO_MANY_RETRIES": "__end__"
   })
   .addEdge("modelTokenExtractorNode", "verifyTokenNode")
   .addConditionalEdges("verifyTokenNode", (agentState) => {
@@ -106,25 +106,25 @@ export const intentAgent = new StateGraph(agentState)
     "CONTINUE": "modelMatchingNode"
   })
   .addEdge("modelMatchingNode", "specExtractionNode")
-  .addEdge("specExtractionNode","verifySpecExtractionNode")
+  .addEdge("specExtractionNode", "verifySpecExtractionNode")
   .addConditionalEdges("verifySpecExtractionNode", (agentState) => {
-    if(agentState.focusedIntentSpecsExtracted) return "SPECS_EXTRACTED"
-    if(!agentState.focusedIntentSpecsExtracted && agentState.retries <5) return "RETRY"
-    return "TOO_MANY_RETRIES" 
-  },{
+    if (agentState.focusedIntentSpecsExtracted) return "SPECS_EXTRACTED"
+    if (!agentState.focusedIntentSpecsExtracted && agentState.retries < 5) return "RETRY"
+    return "TOO_MANY_RETRIES"
+  }, {
     "SPECS_EXTRACTED": "specValueExtraction",
     "RETRY": "specExtractionNode",
-    "TOO_MANY_RETRIES":"__end__"
+    "TOO_MANY_RETRIES": "__end__"
   })
-  .addEdge("specValueExtraction","verifySpecValueExtraction")
-  .addConditionalEdges("verifySpecValueExtraction",(agentState) => {
-    if(agentState.focusedIntentSpecValuesExtracted) return "SPEC_VALUES_EXTRACTED"
-    if(!agentState.focusedIntentSpecValuesExtracted && agentState.retries < 5) return "RETRY"
-    return "TOO_MANY_RETRIES"  
-  },{
-    "SPEC_VALUES_EXTRACTED":"__end__",
-    "RETRY":"specValueExtraction",
-    "TOO_MANY_RETRIES":"__end__"
+  .addEdge("specValueExtraction", "verifySpecValueExtraction")
+  .addConditionalEdges("verifySpecValueExtraction", (agentState) => {
+    if (agentState.focusedIntentSpecValuesExtracted) return "SPEC_VALUES_EXTRACTED"
+    if (!agentState.focusedIntentSpecValuesExtracted && agentState.retries < 5) return "RETRY"
+    return "TOO_MANY_RETRIES"
+  }, {
+    "SPEC_VALUES_EXTRACTED": "__end__",
+    "RETRY": "specValueExtraction",
+    "TOO_MANY_RETRIES": "__end__"
   })
 
   .compile()

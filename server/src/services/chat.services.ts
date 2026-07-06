@@ -17,8 +17,10 @@ export function buildChatServices(inventoryQuery: InventoryQueryType, specQuery:
 
   async function determineIntent(message: SelectMessage, title: string | undefined) {
     const content = message.content
+    const conv = message.conversationId
+    const messages = await queries.getStoredMessages(conv)
     const inventoryModels = inventoryQuery.normalizedModelNumbers //Change to a stored value instead of calling it everytime a message comes in
-    return await agentInvoker.invoke(content, inventoryModels, title)
+    return await agentInvoker.invoke(messages, inventoryModels, title)
   }
 
   async function executeIntent(agentState: State): Promise<LLMResponseType> {

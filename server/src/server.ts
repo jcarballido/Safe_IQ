@@ -11,9 +11,6 @@ import servicesPlugins from "./plugins/services.plugins.js"
 import domainExecutionPlugins from "./plugins/domainExecution.plugins.js"
 import controllersPlugins from "./plugins/controllers.plugins.js"
 import queriesPlugins from "./plugins/queries.plugins.js"
-// import { request } from "node:http"
-import { verifyAuthJWT, type AuthUser } from "./supabase/verifyAuthJWT.supabase.js"
-// import { error } from "node:console"
 
 const fastify: FastifyInstance = Fastify({
   logger: true

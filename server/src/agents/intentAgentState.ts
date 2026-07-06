@@ -17,7 +17,7 @@ export const agentState = new StateSchema({
   ),
   latestLLMResponse: z.string().nullable().default(null),
   inventoryStore: z.array(z.string()),
-  initialMessage: z.string(),
+  initialMessage: z.array(z.unknown()),
   title:z.string().or(z.undefined()),
   initialMessageClassification: z.enum(["malicious","out_of_scope","adjacent","focused"]).nullable().default(null),
   retries: z.number().default(0),

@@ -1,9 +1,10 @@
+import type { SelectMessage } from "../db/schema/messages.schema.js";
 import type { AgentInvokerType } from "../types/agentInvoker.types.js";
 import type { IntentAgentType } from "./intentAgent.js"
 
 export async function buildAgentInvoker(agent: IntentAgentType): Promise<AgentInvokerType> {
 
-  async function invoke(message: string, inventoriedModelNumbers: string[], title?: string ) {
+  async function invoke(messages: SelectMessage[], inventoriedModelNumbers: string[], title?: string ) {
 
     console.log("---BUILD AGENT---")
     console.log("INVENTORIED MODELS:")
@@ -11,7 +12,7 @@ export async function buildAgentInvoker(agent: IntentAgentType): Promise<AgentIn
     try {
       const response = await agent.invoke({
         title,
-        initialMessage: message.replaceAll("-",""),
+        initialMessage: messages.map(msg => ({...msg,content: msg.content.replaceAll("-","")})),
         inventoryStore: inventoriedModelNumbers
       })
       console.log("---BUILD AGENT COMPLETE---")

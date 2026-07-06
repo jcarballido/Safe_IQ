@@ -131,15 +131,14 @@ export const buildApiResponseSchema = <T extends z.ZodType>(dataSchema: T) =>
         // export type ApiResponse<T extends z.ZodType> = ApiSuccessType<T> | ApiFailureType
         
         
-        const magicLinkRequestSchema = z.object({
-          requestApproved: z.boolean()
-        })
-        
-        export const loginRequestResponseSchema = buildApiResponseSchema(magicLinkRequestSchema)
-        
-        export type ChatModels = {
-          models: {name: string}[]
-        }
+const magicLinkRequestSchema = z.object({
+  requestApproved: z.boolean()
+})
+
+export const loginRequestResponseSchema = buildApiResponseSchema(magicLinkRequestSchema)
+export type ChatModels = {
+  models: {name: string}[]
+}
         
 export const LLMResponseSchema = z.discriminatedUnion("type", [
   z.object({
