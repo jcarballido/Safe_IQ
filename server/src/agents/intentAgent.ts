@@ -87,7 +87,7 @@ export const intentAgent = new StateGraph(agentState)
       console.log("RETRY ATTEMPTING...")
       return "RETRY"
     }
-    if (agentState.focusedIntentClassification == "other" && agentState.retries < 5) return "RETRY"
+    // if (agentState.focusedIntentClassification == "other" && agentState.retries < 5) return "RETRY"
     if (agentState.focusedIntentClassification == "product_lookup_by_specs") return "SPEC_LOOKUP"
     if (agentState.focusedIntent) return "FOCUSED_INTENT"
     return "TOO_MANY_RETRIES"

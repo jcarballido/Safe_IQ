@@ -21,6 +21,8 @@ export function buildLoginServices(){
       }
     }
     const { email } = body.data
+    console.log("ALLOWED EMAILS: ",allowedEmails)
+    console.log("EMAIL CHECKED: ",email)
     if(!allowedEmails.includes(email)){
       return {
         status:"error",

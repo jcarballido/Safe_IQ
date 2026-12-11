@@ -1,5 +1,6 @@
 import { colorMap } from "../../constants/colorTheme.constants"
 import CloseSVG from "../../assets/close-circle.svg"
+import brandingConstants from "../../constants/branding.constants"
 
 const TitleCard = ({showSidebar, setShowSidebar, showSlide,setShowSlide}: {showSidebar: boolean, setShowSidebar: React.Dispatch<React.SetStateAction<boolean>>, showSlide: boolean, setShowSlide: React.Dispatch<React.SetStateAction<boolean>>}) => {
   
@@ -13,7 +14,7 @@ const TitleCard = ({showSidebar, setShowSidebar, showSlide,setShowSlide}: {showS
         <div className={`aspect-square ${colorMap.accent} min-w-12 sm:visible  `} />
         <div className="flex flex-col flex-none shrink">
           <div className="text-2xl font-brand shrink">
-            sa_chat
+            {brandingConstants.name}
           </div>
           <div className="text-sm italic text-nowrap shrink ">
             A lookup assistant

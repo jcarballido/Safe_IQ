@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { colorMap } from "../constants/colorTheme.constants"
 import { useThemeStore } from "../stores/theme.store"
+import brandingConstants from "../constants/branding.constants"
 
 const SplashScreen = ({isLeaving}: {isLeaving: boolean}) => {
   // const [isLeaving, setIsLeaving] = useState(false)
@@ -15,7 +16,7 @@ const SplashScreen = ({isLeaving}: {isLeaving: boolean}) => {
             <div className={`absolute w-full aspect-square ${colorMap.accent} animate-ping z-0`}/>
           </div>
           <div className="text-4xl dark:text-white">
-            sa_chat
+            {brandingConstants.name}
           </div>
         </div>
         <div className="text-gray-600 dark:text-gray-500 italic flex justify-center items-center max-w-sm text-pretty text-center border-pink-300">

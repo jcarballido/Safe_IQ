@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import SendSVG from "../../assets/send.svg"
+import SendSVG from "../../assets/send-up-svgrepo-com.svg"
 import { colorMap } from "../../constants/colorTheme.constants";
 
 interface TextInputComponentProps {
@@ -15,6 +15,36 @@ const TextInputComponent = ({ submit, disabled }: TextInputComponentProps) => {
   useEffect(() => {
     autoResize()
   }, [input])
+
+  // Focus the composer and insert the first character when the user starts
+  // typing anywhere on the page (but not while another control/dialog is active).
+  useEffect(() => {
+    if(disabled) return
+
+    const handleTyping = (event: KeyboardEvent) => {
+      if(event.defaultPrevented || event.isComposing) return
+      if(event.ctrlKey || event.metaKey || event.altKey) return
+      // Only printable characters; ignore Enter, Tab, arrows, shortcuts, etc.
+      if(event.key.length !== 1) return
+      // Don't hijack typing inside another field or control.
+      if(document.querySelector('[role="dialog"][aria-modal="true"]')) return
+
+      const activeElement = document.activeElement
+      if(activeElement instanceof HTMLElement){
+        const isInteractive = activeElement.isContentEditable || Boolean(
+          activeElement.closest("input, textarea, select, button, a[href], [role='button'], [role='textbox'], [role='dialog']")
+        )
+        if(isInteractive) return
+      }
+
+      event.preventDefault()
+      textAreaRef.current?.focus()
+      setInput(previous => previous + event.key)
+    }
+
+    document.addEventListener("keydown", handleTyping)
+    return () => document.removeEventListener("keydown", handleTyping)
+  }, [disabled])
 
   const autoResize = () => {
     const textAreaCurrent = textAreaRef.current
@@ -54,7 +84,7 @@ const TextInputComponent = ({ submit, disabled }: TextInputComponentProps) => {
       />
       <div className="flex flex-col justify-end">
         <button className={`text-white rounded-xl aspect-square transition duration-500 ${input === ''? 'bg-gray-600': colorMap.accent} flex justify-center items-center min-w-11`}  type="submit" disabled={input === '' || disabled}>
-          <img className='min-w-8' src={SendSVG} />
+          <img className='min-w-4 max-w-6' src={SendSVG} />
         </button>
       </div>
     </form>

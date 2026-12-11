@@ -12,8 +12,8 @@ export function buildChatController(chatService: ChatServices) {
   
   async function processMessage(request: FastifyRequest,reply: FastifyReply) {
 
-    console.log("REQUEST BODY:")
-    console.log(request.body)
+    // console.log("REQUEST BODY:")
+    // console.log(request.body)
 
     const result = IncomingMessageSchema.safeParse(request.body)
     if(result.error){
@@ -70,10 +70,39 @@ export function buildChatController(chatService: ChatServices) {
     }
   }
 
+  async function deleteStoredConversation(request: FastifyRequest<{
+  Params: {
+    id: string
+  }
+}>, reply: FastifyReply) {
+    const userId = request.user!
+    const id: SelectConversation["id"] = Number(request.params.id)
+    if(!Number.isInteger(id)){
+      reply.code(400)
+      return failure("INVALID_INPUT", "Conversation id must be an integer.")
+    }
+
+    try {
+      const deletedConversationId = await chatService.deleteStoredConversation(id, userId.sub)
+      if(deletedConversationId === null){
+        reply.code(404)
+        return failure("NOT_FOUND", `Conversation ${id} was not found.`)
+      }
+      reply.code(200)
+      return success({ deletedConversationId })
+    } catch (error) {
+      console.log("ERROR AT CONTROLLER")
+      console.log(error)
+      reply.code(400)
+      return failure("INTERNAL SERVICE ERROR", `${error}`)
+    }
+  }
+
   return{
     processMessage,
     getStoredConversationMetadata,
-    getStoredConversation
+    getStoredConversation,
+    deleteStoredConversation
   }
 }
 

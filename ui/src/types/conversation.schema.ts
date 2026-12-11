@@ -1,5 +1,5 @@
 import z from "zod";
-import { AssistantMessageSchema, MessageSchema, UserMessageSchema } from "./message.schema";
+import { AssistantMessageSchema, UserMessageSchema } from "./message.schema";
 
 export const ConversationSchema = z.object({
   conversationId: z.object({
@@ -108,6 +108,9 @@ const StoredConversationSchema = z.object({
 
 export const ConversationMetadataSuccessResponseSchema = makeSuccessResponseSchema(DefinedConversationMetadataSchema)
 export const ConversationSuccessResponseSchema = makeSuccessResponseSchema(StoredConversationSchema)
+export const DeleteConversationSuccessResponseSchema = makeSuccessResponseSchema(z.object({
+  deletedConversationId: z.number()
+}))
 
 export const ResponseConversationMetadataSchema = z.discriminatedUnion("status",[
   ConversationMetadataSuccessResponseSchema,
@@ -116,6 +119,11 @@ export const ResponseConversationMetadataSchema = z.discriminatedUnion("status",
 
 export const ResponseConversationSchema = z.discriminatedUnion("status",[
   ConversationSuccessResponseSchema,
+  ErrorResponseSchema
+])
+
+export const ResponseDeleteConversationSchema = z.discriminatedUnion("status",[
+  DeleteConversationSuccessResponseSchema,
   ErrorResponseSchema
 ])
 

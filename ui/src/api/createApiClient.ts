@@ -71,6 +71,14 @@ export function createApiClient(config: ClientConfig){
       endpoint, 
       schema, 
       {method:"POST",headers:{"Content-Type":"application/json"}, body}
+    ),
+    delete: <T>(
+      endpoint: string,
+      schema: ZodType<T>
+    ) => request<T>(
+      endpoint,
+      schema,
+      {method:"DELETE", headers:{}, body: undefined}
     )
   }
 }

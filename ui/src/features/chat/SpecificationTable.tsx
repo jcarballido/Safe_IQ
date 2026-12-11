@@ -20,35 +20,26 @@ const SpecificationTable = ({ specs }: SpecificationTableProps ) => {
 	const convertedHeaders = dataManipulation.capitalizeFirstChar(headers)
 
 	return (
-		<div className="overflow-x-auto     
-			/* scrollbar size */
-	    [&::-webkit-scrollbar]:h-2
-  	  [&::-webkit-scrollbar]:w-2    
-			[&::-webkit-scrollbar-thumb]:bg-white/10
+		<div className="w-full overflow-x-auto rounded-xl border border-gray-300/70 bg-white/60 shadow-sm dark:border-white/10 dark:bg-black/10
+			[&::-webkit-scrollbar]:h-2
+			[&::-webkit-scrollbar]:w-2
 			[&::-webkit-scrollbar-thumb]:rounded-full
+			[&::-webkit-scrollbar-thumb]:bg-gray-400/60
+			dark:[&::-webkit-scrollbar-thumb]:bg-gray-500/60
 			[scrollbar-width:thin]
-			[scrollbar-color:rgba(255,255,255,0.2)] "
+			[scrollbar-color:rgba(156,163,175,0.7)_transparent]
+			dark:[scrollbar-color:rgba(107,114,128,0.7)_transparent]"
 		>
-			<table className=" p-2 w-full border-separate border-spacing-0 rounded-xl whitespace-nowrap">
-				<thead className="">
-					<tr className="text-black dark:text-[#F2F2F4] ">
+			<table className="w-full min-w-full border-collapse whitespace-nowrap text-sm">
+				<thead>
+					<tr className="text-gray-500 dark:text-gray-400">
 						{
 							convertedHeaders.map(header => {
 								return (
 									<th className={`
-									p-2 																
-									border-t-black
-									dark:border-t-white
-									border-t
-									
-									first:border-l
-									first:border-l-black 
-									dark:first:border-l-white
-									first:rounded-tl-lg
-									last:rounded-tr-lg
-									last:border-r
-									last:border-r-black
-									dark:last:border-r-white
+									border-b border-gray-300/80 bg-gray-100/80 px-4 py-3
+									text-xs font-semibold uppercase tracking-wider
+									dark:border-white/10 dark:bg-white/5
 									${header === "Model"
 											? 'text-left'
 											: header === "Waterproof"
@@ -61,34 +52,26 @@ const SpecificationTable = ({ specs }: SpecificationTableProps ) => {
 						}
 					</tr>
 				</thead>
-				<tbody>
+				<tbody className="[&_tr:last-child_td]:border-b-0">
 					{
 						specs.map((spec, index) => {
 							return (
-								<tr className="p-2 hover:bg-red-100 dark:hover:bg-[#FF4B50]/20">
+								<tr
+									key={index}
+									className="transition-colors odd:bg-white/40 even:bg-gray-50/60 hover:bg-red-50/80 dark:odd:bg-transparent dark:even:bg-white/[0.02] dark:hover:bg-[#FF4B50]/10"
+								>
 									{
 										Object.entries(spec).map(([key, value]) => {
 											return (
 												<td className={`
-													p-2 
-													odd:
-													border-b 
-													border-gray-200
-													
-													first:border-l 
-													first:border-l-black
-													dark:first:border-l-white
-													last:border-r 
-													last:border-r-black
-													dark:last:border-r-white
-													${key === "model" ? "font-medium" : ""}
+													border-b border-gray-200/80 px-4 py-3 align-middle
+													text-gray-700 dark:border-white/5 dark:text-gray-200
+													${key === "model" ? "font-semibold text-gray-900 dark:text-white" : ""}
 													${typeof value === "number"
-														? "text-right"
+														? "text-right tabular-nums"
 														: typeof value === "boolean"
 															? "text-center"
 															: "text-left"}
-													${index === Object.values(specs).length - 1 ? 'first:rounded-bl-lg last:rounded-br-lg border-b-black dark:border-b-white' : ''}
-													${index % 2 === 0 ? "" : ""}
 												`}>
 													{typeof value === 'boolean'
 														? value

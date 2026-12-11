@@ -30,6 +30,16 @@ z.object({
 })
 
 
+// {
+//     role: "user" | "assistant";
+//     id: number;
+//     content: string;
+//     tempId: string | null;
+//     conversationId: number;
+//     createdAt: Date;
+//     updatedAt: Date;
+// }[]
+
 export const UserMessageSchema = z.object({
   role: z.literal("user"),
   id:z.object({

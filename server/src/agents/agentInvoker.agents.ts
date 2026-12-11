@@ -6,9 +6,11 @@ export async function buildAgentInvoker(agent: IntentAgentType): Promise<AgentIn
 
   async function invoke(messages: SelectMessage[], inventoriedModelNumbers: string[], title?: string ) {
 
-    console.log("---BUILD AGENT---")
-    console.log("INVENTORIED MODELS:")
-    console.log(inventoriedModelNumbers)
+    // console.log("---BUILD AGENT---")
+    // console.log("INVENTORIED MODELS:")
+    // console.log(inventoriedModelNumbers)
+    console.log("MESSAGES PASSED IN:")
+    console.log(messages)
     try {
       const response = await agent.invoke({
         title,

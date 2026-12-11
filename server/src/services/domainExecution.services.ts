@@ -10,16 +10,16 @@ export function buildDomainExecution(inventoryQuery: InventoryQueryType, specQue
     const matches: SpecRowType[] = []
     const missing: { "model": SpecRowType["model"] }[] = []
     const inventory = inventoryQuery.getColumnValues("model")
-    console.log("MERGE STORES/INVENTORY MODELS:")
-    console.log(inventory)
+    // console.log("MERGE STORES/INVENTORY MODELS:")
+    // console.log(inventory)
     
     inventory.map(model => {
       const result = specQuery.getRowsWhere("model",model)
       const row = result[0]
       row ? matches.push(row) : missing.push({ "model": model })
     })
-    console.log("MERGE STORES/MATCHES:")
-    console.log(matches)
+    // console.log("MERGE STORES/MATCHES:")
+    // console.log(matches)
     return {
       matches,
       missing
@@ -139,6 +139,8 @@ export function buildDomainExecution(inventoryQuery: InventoryQueryType, specQue
 
   const getModelsBySpecs = (rows: "any" | "inventory" ,extractedSpecs: ExtractedSpecMapType) => {
     const operators = convertExtractedSpecs(extractedSpecs)
+    console.log('OPERATORS:')
+    console.log(operators)
     const result = getModelsByQualifiers(rows,operators)
     return result
   }

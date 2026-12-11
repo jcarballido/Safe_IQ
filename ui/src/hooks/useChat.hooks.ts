@@ -4,12 +4,14 @@ import { type NewUserMessageType } from "../types/message.schema"
 
 export const useChat = () => {
   const conversationStore = useConversationStore()
-  const { activeConversation, setActiveConversation, addUserMessage, updateUserMessageID, addToStoredConversation, updateActiveConversationID, addAssistantMessage } = conversationStore
+  const { activeConversation, addUserMessage, updateUserMessageID, addToStoredConversation, updateActiveConversationID, addAssistantMessage, isAwaitingResponse, setAwaitingResponse } = conversationStore
 
   // console.log("ACTIVE CONVERSATION IN USECHAT HOOK:")
   // console.log(activeConversation)
 
   const sendUserMessage = async(input: string) => {
+    if(isAwaitingResponse) return
+
     const createNewUserMessage = ( newUserMessage:string ): NewUserMessageType => ({
       title: activeConversation.title,
       conversationId: activeConversation.conversationId.storage ?? activeConversation.conversationId.temp ,
@@ -28,6 +30,7 @@ export const useChat = () => {
     console.log(userMessage)
     
     addUserMessage(userMessage.newMessage)
+    setAwaitingResponse(true)
 
     try {
       const response = await messageService.send(userMessage)
@@ -56,6 +59,8 @@ export const useChat = () => {
       addAssistantMessage(assistantMessage)
     } catch (error) {
       console.error(error)
+    } finally {
+      setAwaitingResponse(false)
     }
   }
   

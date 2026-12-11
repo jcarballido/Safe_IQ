@@ -15,6 +15,8 @@ export async function verifySpecValueExtractionNode(state: State) : Promise<Upda
   console.log("verifySpecValueExtractionNode LLM RESULT:")
   console.log(state.latestLLMResponse)
   const specCategoriesRegex = /(\{\s*"specValues"\s*:\s*\[(?:[^\[\]]|\[[^\[\]]*\])*\]\s*})/
+  // const specCategoriesRegex = /(\{\s*"specCategories"\s*\:\s*(?:.*)\s*\})/
+
   const regexTest = stringExists(state.latestLLMResponse, specCategoriesRegex)
   if(!regexTest.result) {
     console.log("RESPONSE NOT FOUND IN SPEC VALUE VERIFICATION NODE")

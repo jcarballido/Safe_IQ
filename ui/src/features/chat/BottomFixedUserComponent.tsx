@@ -1,8 +1,7 @@
-import { useEffect, useState, type MouseEventHandler } from 'react';
+import { useEffect, useRef, type MouseEventHandler } from 'react';
 import LogoutSVG from '../../assets/logout.svg'
 import { supabase } from '../../supabase/client';
 import { useAuthStore } from '../../stores/auth.store';
-import { useThemeStore } from '../../stores/theme.store';
 import ThemeToggle from '../sidebar/ThemeToggle';
 
 interface BottomFixedUserComponentProps {
@@ -13,7 +12,22 @@ interface BottomFixedUserComponentProps {
 
 const BottomFixedUserComponent = ({ style, showSlide, setShowSlide }: BottomFixedUserComponentProps) => {
   const { authStatus } = useAuthStore()
-  const { toggleTheme } = useThemeStore()
+  const containerRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if(!showSlide) return
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const container = containerRef.current
+      if(!container) return
+      if(event.target instanceof Node && !container.contains(event.target)){
+        setShowSlide(false)
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown)
+    return () => document.removeEventListener("pointerdown", handlePointerDown)
+  }, [showSlide, setShowSlide])
 
   const handleSignOut: MouseEventHandler = async (e) => {
     e.preventDefault()
@@ -35,7 +49,7 @@ const BottomFixedUserComponent = ({ style, showSlide, setShowSlide }: BottomFixe
   const firstLetter = id?.charAt(0).toUpperCase()
 
   return (
-    <div className="justify-start items-center gap-1 relative" style={style}>
+    <div ref={containerRef} className="justify-start items-center gap-1 relative" style={style}>
       <div className={`w-full p-2 bg-[#2D3040] rounded-xl absolute flex flex-col gap-2 -translate-y-full origin-bottom transition duration-150 ease-in ${showSlide ? "scale-y-100":"scale-y-0"} `} >
         <button className='flex w-full bg-[#0F1015]/20 px-2 py-1 rounded-xl hover:bg-[#0F1015]/40' onClick={handleSignOut}>
           <img src={LogoutSVG} className={`transition delay-150 ease-in ${showSlide ? "text-white":"text-transparent"}`}/>

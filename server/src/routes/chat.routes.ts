@@ -27,6 +27,7 @@ async function chatRoutes (fastify: FastifyInstance) {
   fastify.post("/process", fastify.controllers.chat.processMessage)
   fastify.get("/getStoredConversations", fastify.controllers.chat.getStoredConversationMetadata)
   fastify.get("/conversations/:id", fastify.controllers.chat.getStoredConversation)
+  fastify.delete("/conversations/:id", fastify.controllers.chat.deleteStoredConversation)
 }
 
 export default chatRoutes

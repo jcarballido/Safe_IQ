@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db } from "./client.js";
 import { conversations, type InsertConversation, type SelectConversation } from "./schema/conversations.schema.js";
 import { messages, type InsertMessage } from "./schema/messages.schema.js";
@@ -23,8 +23,14 @@ export async function buildQueries() {
         title: conversations.title
       })
       .from(conversations)
+      .leftJoin(messages, eq(messages.conversationId, conversations.id))
       .where(
         eq(conversations.supabaseUserId, userId)
+      )
+      .groupBy(conversations.id, conversations.tempId, conversations.title)
+      .orderBy(
+        sql`max(${messages.createdAt}) desc nulls last`,
+        sql`max(${messages.id}) desc nulls last`
       )
     return result
   }
@@ -80,13 +86,40 @@ export async function buildQueries() {
     .where(eq(conversations.id, storedConverationId))    
   }
 
+  async function deleteStoredConversation(conversationId: SelectConversation["id"], userId: SelectConversation["supabaseUserId"]) {
+    return await db.transaction(async (tx) => {
+      const [conversation] = await tx
+        .select({ id: conversations.id })
+        .from(conversations)
+        .where(
+          and(
+            eq(conversations.id, conversationId),
+            eq(conversations.supabaseUserId, userId)
+          )
+        )
+
+      if(!conversation) return null
+
+      await tx
+        .delete(messages)
+        .where(eq(messages.conversationId, conversationId))
+
+      await tx
+        .delete(conversations)
+        .where(eq(conversations.id, conversationId))
+
+      return conversation.id
+    })
+  }
+
   return {
     createConversation,
     getConversationMetadata,
     addMessage,
     getStoredConversation,
     getStoredMessages,
-    assignConversationTitle
+    assignConversationTitle,
+    deleteStoredConversation
   }
 }
 

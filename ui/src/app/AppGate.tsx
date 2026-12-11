@@ -41,8 +41,10 @@ const AppGate = () => {
 
   useEffect(() => {
     const persistedTheme = localStorage.getItem("theme")
-    const theme: {state:{theme:"dark"|"light"}, version: number} = JSON.parse(persistedTheme!)
-    // if(!storedTheme) localStorage.setItem("theme",theme)
+    console.log("PERSISTED THEME:")
+    console.log(persistedTheme)
+    const theme: {state:{theme:"dark"|"light"}, version: number} = JSON.parse(persistedTheme!) || {state:{theme:"light"}, version:0} 
+    if(!persistedTheme) localStorage.setItem("theme",JSON.stringify(theme))
     document.documentElement.classList.toggle(
       "dark",
       theme.state.theme === "dark"

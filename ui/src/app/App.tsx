@@ -27,7 +27,7 @@ const App = () => {
   },[authStatus.status])
 
   return (
-    <div className="flex h-screen w-screen z-0 font-display absolute">
+    <div className="flex h-screen w-full z-0 font-display absolute">
       {/* <div className="absolute border-4 border-purple-700">LINK ERROR</div> */}
       <LoginModal />
       <Aside state={{showSidebar,setShowSidebar}}/>

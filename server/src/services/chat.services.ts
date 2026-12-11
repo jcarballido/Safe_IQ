@@ -107,10 +107,14 @@ export function buildChatServices(inventoryQuery: InventoryQueryType, specQuery:
 
         const returnedSpecValues: ExtractedSpecType = agentState.focusedIntentSpecValuesExtracted.specValues
         const filteredExtractedSpecValues = returnedSpecValues.filter((spec): spec is typeof spec & { value: string[] } => spec.value !== null)
+        console.log("Filtered extracted spec value:")
+        console.log(filteredExtractedSpecValues)
         const typedSpecValues = filteredExtractedSpecValues.map(spec => ({
           category: spec.category,
           value: spec.value?.map(val => SpecRowSchema.shape[spec.category].parse(val))
         })) as ExtractedSpecMapType
+        console.log("Typed spec value:")
+        console.log(typedSpecValues)
         const res = domainExecution.getModelsBySpecs("any", typedSpecValues)
         // const convertedFilteredSpecs = res.map(fSpecs => {
         //   const productionModelNumber = specQuery.getProductionModelNumber(fSpecs.model)
@@ -130,10 +134,10 @@ export function buildChatServices(inventoryQuery: InventoryQueryType, specQuery:
 
   async function processIncomingMessage(incomingMessage: IncomingMessageType, userId: { sub: string }): Promise<OutgoingMessageType> {
 
-    console.log("INCOMING MESSAGE at chat service:")
-    console.log(incomingMessage)
+    // console.log("INCOMING MESSAGE at chat service:")
+    // console.log(incomingMessage)
 
-    const { title, conversationId, newMessage } = incomingMessage
+    const { conversationId, newMessage } = incomingMessage
 
     // 1. Cast conversation id to stored conversation ID
     const assignConversationId = async (conversationId: string | number) => {
@@ -152,6 +156,12 @@ export function buildChatServices(inventoryQuery: InventoryQueryType, specQuery:
       }
     }
     const storedConversationId = await assignConversationId(conversationId)
+
+    // Use the stored title as the source of truth instead of the title sent by the client.
+    // A conversation only gets a title once, after its first message.
+    const [storedConversation] = await queries.getStoredConversation(storedConversationId, userId.sub)
+    if(!storedConversation) throw new Error("Conversation not found.")
+    const existingConversationTitle = storedConversation.title ?? undefined
 
     // 2. Cast message to InsertMessage type
     const toInsertUserMessage = (rawMessage: IncomingMessageType["newMessage"], conversationId: number): InsertMessage & { role: "user" } => {
@@ -174,7 +184,7 @@ export function buildChatServices(inventoryQuery: InventoryQueryType, specQuery:
 
     // 4. Pass resulting message to intent agent
     try {
-      const intent = await determineIntent(storedUserMessage, title)
+      const intent = await determineIntent(storedUserMessage, existingConversationTitle)
       const result = await executeIntent(intent)
       console.log("AGENT RESULT AFTER EXECUTION:")
       console.log(result)
@@ -186,8 +196,11 @@ export function buildChatServices(inventoryQuery: InventoryQueryType, specQuery:
           tempId: null
         }
       }
-      // Update conversation to include title:
-      await queries.assignConversationTitle(result.title!, storedConversationId)
+      // Only assign a title after the conversation's first message.
+      if(!existingConversationTitle){
+        if(!result.title) throw new Error("Title not found.")
+        await queries.assignConversationTitle(result.title, storedConversationId)
+      }
       // 5. Store assistant message
 
       const insertAssistantMessage = toInsertAssistantMessage(result,storedConversationId)
@@ -237,10 +250,15 @@ export function buildChatServices(inventoryQuery: InventoryQueryType, specQuery:
     return { conversation: storedConversation, messages: storedConversationMessages }
   }
 
+  async function deleteStoredConversation(id: SelectConversation["id"], userId: SelectConversation["supabaseUserId"]) {
+    return await queries.deleteStoredConversation(id, userId)
+  }
+
   return {
     processIncomingMessage,
     getStoredConversationMetadata,
     getStoredConversation,
+    deleteStoredConversation,
   }
 }
 

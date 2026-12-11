@@ -8,6 +8,10 @@ export type RequestOptions<B> = {
     "Content-Type":"application/json"
   },
   body: B
+} | {
+  method: "DELETE",
+  headers:{},
+  body: undefined
 } 
 
 export type ClientConfig = {

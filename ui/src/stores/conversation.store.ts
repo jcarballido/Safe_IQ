@@ -132,23 +132,26 @@
 
 import { create } from "zustand"
 import { type AssistantMessageType, type UserMessageType } from "../types/message.schema"
-import { ConversationMetadataSchemaArray, ConversationSchema, DefinedConversationMetadataSchema, ResponseConversationMetadataSchema, ResponseConversationSchema, type ActiveConversationType, type ConversationType, type DefinedConversationMetadataType } from "../types/conversation.schema"
+import { ResponseConversationMetadataSchema, ResponseConversationSchema, ResponseDeleteConversationSchema, type ActiveConversationType, type ConversationType, type DefinedConversationMetadataType } from "../types/conversation.schema"
 import { api } from "../api/apiClient"
 
 type State = {
   activeConversation: ActiveConversationType,
   // activeConversationID: ActiveConversationType["conversationId"]["temp"] | Exclude<ActiveConversationType["conversationId"]["storage"],null>,
-  storedConversationMetadata: DefinedConversationMetadataType
+  storedConversationMetadata: DefinedConversationMetadataType,
+  isAwaitingResponse: boolean
 }
 
 type Action = {
   getStoredConversationMetadata: () => Promise<void>,
   setActiveConversation: (id?: number) => Promise<void>,
+  deleteStoredConversation: (storedID: number) => Promise<void>,
   updateActiveConversationID: (storedID: number) => void, 
   addToStoredConversation: (storedConversation: DefinedConversationMetadataType[number]) => void,
   addUserMessage: (newUserMessage: UserMessageType) => void,
   addAssistantMessage: (newAssistantMessage: AssistantMessageType) => void,
-  updateUserMessageID: (tempID: string, storageID: number) => void
+  updateUserMessageID: (tempID: string, storageID: number) => void,
+  setAwaitingResponse: (awaiting: boolean) => void
 }
 
 // const createConversation = (initialMessage: UserMessageType): ConversationType => {
@@ -184,7 +187,7 @@ const randomInt = (): number => {
 }
 
 export const useConversationStore = create<State & Action>()(
-  (set,get) => ({
+  (set) => ({
 
     activeConversation: {
       conversationId: {
@@ -196,17 +199,26 @@ export const useConversationStore = create<State & Action>()(
     },
     
     storedConversationMetadata:[],
+
+    isAwaitingResponse: false,
+
+    setAwaitingResponse: (awaiting: boolean) => {
+      set({ isAwaitingResponse: awaiting })
+    },
     
     getStoredConversationMetadata: async() => {
       try {
         const res = await api.get("/chat/getStoredConversations", ResponseConversationMetadataSchema)
+        console.log("RES:")
+        console.log(res)
         if(res.error) throw new Error("Error from server.")
         const { data } = res
         set({
           storedConversationMetadata:[...data]
         })
       } catch (error) {
-        console.log("ERROR LOADING STORED CONVERSATIONS")
+        console.log("ERROR LOADING STORED CONVERSATIONS:")
+        console.log(error)
       }
     },
     
@@ -281,7 +293,28 @@ export const useConversationStore = create<State & Action>()(
       }else{
         selectedConversation = draftConversation()
       }
-      set({activeConversation: {...selectedConversation}})
+      set({activeConversation: {...selectedConversation}, isAwaitingResponse: false})
+    },
+
+    deleteStoredConversation: async (storedConversationID: number) => {
+      const res = await api.delete(`/chat/conversations/${storedConversationID}`, ResponseDeleteConversationSchema)
+      if(res.error) throw new Error(res.error.message)
+
+      set((state) => {
+        const storedConversationMetadata = state.storedConversationMetadata.filter(
+          metadata => metadata.conversationId.storage !== storedConversationID
+        )
+
+        if(state.activeConversation.conversationId.storage === storedConversationID){
+          return {
+            storedConversationMetadata,
+            activeConversation: draftConversation(),
+            isAwaitingResponse: false
+          }
+        }
+
+        return { storedConversationMetadata }
+      })
     },
 
     updateActiveConversationID: (storedID: number) => {
@@ -302,18 +335,25 @@ export const useConversationStore = create<State & Action>()(
     },
     
     addToStoredConversation: ( convertedConversation: DefinedConversationMetadataType[number] )=>{
-      const storedMessageMetadata = get().storedConversationMetadata
-      const storedMessageIds = storedMessageMetadata.map(messageMetadata => {
-        return messageMetadata.conversationId.storage
-      } )
-      if(!storedMessageIds.includes(convertedConversation.conversationId.storage)){
-        set((state) => {
-          return{
-            storedConversationMetadata: [...state.storedConversationMetadata, convertedConversation]
-          }  
-        })
-      }else return
+      set((state) => {
+        const existingConversation = state.storedConversationMetadata.find(
+          metadata => metadata.conversationId.storage === convertedConversation.conversationId.storage
+        )
 
+        // Keep the original temp id/title shape, but move the updated conversation to the top.
+        const updatedConversation = existingConversation
+          ? { ...existingConversation, title: convertedConversation.title }
+          : convertedConversation
+
+        return {
+          storedConversationMetadata: [
+            updatedConversation,
+            ...state.storedConversationMetadata.filter(
+              metadata => metadata.conversationId.storage !== convertedConversation.conversationId.storage
+            )
+          ]
+        }
+      })
     },
     
     addUserMessage:(userMessage: UserMessageType) => {

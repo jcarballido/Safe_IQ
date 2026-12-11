@@ -1,4 +1,4 @@
-const MODEL = "llama3.2:3B"
+// const MODEL = "llama3.2:3B"
 
 const OUT_OF_SCOPE_RESPONSES: string[] = [
     `That’s outside my lane, I’m here for more specific tasks.`,
@@ -47,7 +47,7 @@ const MALICIOUS_INTENT_RESPONSES:string[] = [
 ];
 
 export {
-  MODEL,
+  // MODEL,
   OUT_OF_SCOPE_RESPONSES,
   MALICIOUS_INTENT_RESPONSES
 }
